@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor de Audio para YouTube</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-youtube"></i>
+                <h1>AudioTube - Reproductor para YouTube</h1>
+            </div>
+            <div class="theme-switch" id="theme-switch">
+                <i class="fas fa-moon"></i>
+                <span>Modo Oscuro</span>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <section class="card">
+                <h2>Agregar Nuevo Enlace</h2>
+                <form id="link-form">
+                    <div class="form-group">
+                        <label for="title">Título del video:</label>
+                        <input type="text" id="title" required placeholder="Ej: Mi canción favorita">
+                    </div>
+                    <div class="form-group">
+                        <label for="url">URL de YouTube:</label>
+                        <input type="url" id="url" required placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+                    <button type="submit">
+                        <i class="fas fa-save"></i> Guardar Enlace
+                    </button>
+                </form>
+            </section>
+            
+            <section class="card">
+                <h2>
+                    Mis Enlaces Guardados
+                    <div class="sort-options">
+                        <div class="sort-menu">
+                            <button class="sort-btn" id="sort-btn">
+                                <i class="fas fa-sort"></i>
+                            </button>
+                            <div class="sort-dropdown" id="sort-dropdown">
+                                <div class="sort-option" data-sort="recent">
+                                    <i class="fas fa-check"></i> Más recientes
+                                </div>
+                                <div class="sort-option" data-sort="oldest">
+                                    <i class="fas fa-check"></i> Más antiguos
+                                </div>
+                                <div class="sort-option" data-sort="az">
+                                    <i class="fas fa-check"></i> A - Z
+                                </div>
+                                <div class="sort-option" data-sort="za">
+                                    <i class="fas fa-check"></i> Z - A
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </h2>
+                
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="search-input" placeholder="Buscar por título...">
+                </div>
+                
+                <div class="results-count" id="results-count"></div>
+                
+                <div id="links-list">
+                    <div class="no-links">No hay enlaces guardados. Agrega tu primer enlace de YouTube.</div>
+                </div>
+            </section>
+            
+            <section class="card audio-player">
+                <h2>Reproductor de Audio</h2>
+                
+                <div class="thumbnail-container">
+                    <div class="current-thumbnail" id="current-thumbnail">
+                        <img src="https://i.ytimg.com/vi/placeholder/mqdefault.jpg" alt="Miniatura">
+                    </div>
+                    <div class="track-info">
+                        <div class="track-title" id="track-title">Selecciona un video para escucharlo</div>
+                        <div class="track-artist" id="track-artist">Artista desconocido</div>
+                    </div>
+                </div>
+                
+                <div class="player-status" id="player-status"></div>
+                
+                <div class="youtube-player" id="youtube-player">
+                    <!-- Aquí se cargará el reproductor de YouTube -->
+                </div>
+                
+                <div class="progress-wrapper">
+                    <div class="progress-container" id="progress-container">
+                        <div class="progress-bar" id="progress-bar">
+                            <div class="progress-handle" id="progress-handle">
+                                <div class="tooltip" id="handle-tooltip">0:00</div>
+                            </div>
+                        </div>
+                        <div class="thumbnail-preview" id="thumbnail-preview">
+                            <div class="time" id="preview-time">0:00</div>
+                        </div>
+                    </div>
+                    <div class="time-display">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+                
+                <div class="player-controls">
+                    <button class="control-btn" id="prev-btn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn" id="play-btn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="pause-btn">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                    <button class="control-btn" id="next-btn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn" id="stop-btn">
+                        <i class="fas fa-stop"></i>
+                    </button>
+                </div>
+                
+                <div class="playback-controls">
+                    <button class="playback-btn" id="repeat-btn" title="Repetir">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="playback-btn" id="shuffle-btn" title="Aleatorio">
+                        <i class="fas fa-random"></i>
+                    </button>
+                </div>
+                
+                <div class="play-mode-info" id="play-mode-info"></div>
+                
+                <div class="volume-control">
+                    <i class="fas fa-volume-up"></i>
+                    <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="70">
+                    <i class="fas fa-volume-down"></i>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>AudioTube &copy; 2023 - Reproduce el audio de tus videos de YouTube favoritos</p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <!-- Preload iframe para cargar la API más rápido -->
+    <iframe class="preload-frame" src="https://www.youtube.com/iframe_api"></iframe>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
